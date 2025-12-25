@@ -127,8 +127,8 @@ class Charts(BaseModel):
 
 class Insight(BaseModel):
     summary_text: str
-    strengths: list[str]
-    improvement_areas: list[str]
+    strengths: list[str] | None = None
+    improvement_areas: list[str] | None = None
     persona_tag: str
 
 

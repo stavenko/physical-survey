@@ -92,14 +92,17 @@ export interface Charts {
 export interface Insight {
   persona_tag: string
   summary_text: string
-  strengths: string[]
-  improvement_areas: string[]
+  strengths: string[] | null
+  improvement_areas: string[] | null
 }
 
 export interface Recommendation {
   key: string
-  label: string
-  description: string
+  title: string
+  why: string
+  next_step: string
+  priority: number
+  category: string
 }
 
 export interface Recommendations {
@@ -108,9 +111,10 @@ export interface Recommendations {
 }
 
 export interface Alert {
-  type: string
+  key: string
   severity: string
-  message: string
+  title: string
+  body: string
 }
 
 export interface Flags {

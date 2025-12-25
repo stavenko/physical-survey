@@ -50,7 +50,7 @@ export function InsightCard({ insight, gauges }: InsightCardProps) {
         <MetricBar label="Уверенность расчёта" value={gauges.confidence} />
       </div>
 
-      {insight.strengths.length > 0 && (
+      {insight.strengths && insight.strengths.length > 0 && (
         <div className="mb-4">
           <h4 className="flex items-center gap-2 text-success font-medium mb-2">
             <CheckCircle className="w-5 h-5" />
@@ -66,7 +66,7 @@ export function InsightCard({ insight, gauges }: InsightCardProps) {
         </div>
       )}
 
-      {insight.improvement_areas.length > 0 && (
+      {insight.improvement_areas && insight.improvement_areas.length > 0 && (
         <div>
           <h4 className="flex items-center gap-2 text-warning font-medium mb-2">
             <Target className="w-5 h-5" />

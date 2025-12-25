@@ -9,9 +9,11 @@ import promoVideo from '@/assets/video/promo.mp4'
 import { Container } from '@/components/layout/Container'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { GaugeCard, RadarChart, DimensionBars, DonutChart } from '@/components/charts'
+import { GaugeCard, RadarChart, DimensionBars, DonutChart, RiskCompositionChart, PercentilesChart } from '@/components/charts'
 import { InsightCard } from '@/components/dashboard/InsightCard'
 import { TargetsList } from '@/components/dashboard/TargetsList'
+import { RecommendationsList } from '@/components/dashboard/RecommendationsList'
+import { AlertsList } from '@/components/dashboard/AlertsList'
 import { getSurveyResults } from '@/api/surveys'
 import type { SurveyResponse } from '@/types/survey'
 
@@ -124,9 +126,27 @@ export function Results() {
             <InsightCard insight={insights.insight} gauges={insights.gauges} />
           </div>
 
+          {/* Alerts */}
+          {insights.flags.alerts && insights.flags.alerts.length > 0 && (
+            <div className="mb-8">
+              <AlertsList alerts={insights.flags.alerts} />
+            </div>
+          )}
+
+          {/* Risk & Percentiles */}
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            <RiskCompositionChart data={insights.charts.risk_composition} />
+            <PercentilesChart data={insights.charts.percentiles} />
+          </div>
+
           {/* Targets */}
           <div className="mb-8">
             <TargetsList targets={insights.charts.targets} />
+          </div>
+
+          {/* Recommendations */}
+          <div className="mb-8">
+            <RecommendationsList recommendations={insights.recommendations.top_3} />
           </div>
 
           {/* CTA Section */}

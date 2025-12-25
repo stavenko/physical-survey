@@ -1,9 +1,9 @@
 import type { SurveyInput, SurveyResponse } from '@/types/survey'
-
-const API_BASE = '/api/v1'
+import { getConfig } from '@/lib/config'
 
 export async function submitSurvey(data: SurveyInput): Promise<SurveyResponse> {
-  const response = await fetch(`${API_BASE}/surveys`, {
+  const { apiUrl } = getConfig()
+  const response = await fetch(`${apiUrl}/surveys`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -19,7 +19,8 @@ export async function submitSurvey(data: SurveyInput): Promise<SurveyResponse> {
 }
 
 export async function getSurveyResults(id: string): Promise<SurveyResponse> {
-  const response = await fetch(`${API_BASE}/surveys/${id}`)
+  const { apiUrl } = getConfig()
+  const response = await fetch(`${apiUrl}/surveys/${id}`)
 
   if (!response.ok) {
     throw new Error(`Failed to fetch survey results: ${response.status}`)

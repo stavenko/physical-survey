@@ -1,24 +1,24 @@
 import { Link } from 'react-router-dom'
-import { Button } from '@/components/ui/Button'
+import { ArrowLeft } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
+import { SurveyForm } from '@/components/survey/SurveyForm'
 
 export function Survey() {
   return (
-    <Container>
-      <div className="min-h-screen flex flex-col items-center justify-center gap-8">
-        <h1 className="text-3xl font-bold text-gray-900">Survey</h1>
-        <p className="text-lg text-gray-500 text-center max-w-md">
-          10-step wizard - coming in Phase 3
-        </p>
-        <div className="flex gap-4">
-          <Link to="/">
-            <Button variant="secondary">Back</Button>
-          </Link>
-          <Link to="/results/demo">
-            <Button>View Demo Results</Button>
+    <div className="min-h-screen bg-gray-50 py-8">
+      <Container size="md">
+        <div className="mb-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-700 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            На главную
           </Link>
         </div>
-      </div>
-    </Container>
+
+        <SurveyForm />
+      </Container>
+    </div>
   )
 }

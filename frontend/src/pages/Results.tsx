@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { Loader2, ArrowLeft } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
+import { Modal } from '@/components/ui/Modal'
+import promoVideo from '@/assets/video/promo.mp4'
 import { Container } from '@/components/layout/Container'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -18,6 +20,7 @@ export function Results() {
   const [data, setData] = useState<SurveyResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -118,7 +121,7 @@ export function Results() {
 
           {/* Insights */}
           <div className="mb-8">
-            <InsightCard insight={insights.insight} />
+            <InsightCard insight={insights.insight} gauges={insights.gauges} />
           </div>
 
           {/* Targets */}
@@ -142,10 +145,22 @@ export function Results() {
             <Button
               variant="secondary"
               className="bg-white text-primary-600 hover:bg-gray-100"
+              onClick={() => setShowModal(true)}
             >
               Получить персональный план
             </Button>
           </motion.div>
+
+          {/* Promo Modal */}
+          <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
+            <video
+              src={promoVideo}
+              autoPlay
+              loop
+              controls
+              className="w-full"
+            />
+          </Modal>
 
           {/* Back link */}
           <div className="mt-8 text-center">

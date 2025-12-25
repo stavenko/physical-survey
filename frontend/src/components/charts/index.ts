@@ -1,4 +1,5 @@
 export { GaugeCard } from './GaugeCard'
+export { MiniGauge } from './MiniGauge'
 export { RadarChart } from './RadarChart'
 export { DimensionBars } from './DimensionBars'
 export { DonutChart } from './DonutChart'

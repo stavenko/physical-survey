@@ -1,34 +1,33 @@
 export interface SurveyInput {
   name: string
   age: number
-  activity_level: 'sedentary' | 'light' | 'moderate' | 'active'
-  goal: 'lose_weight' | 'gain_muscle' | 'maintain' | 'improve_health'
+  activity_level: 'Низкий' | 'Средний' | 'Высокий' | 'Очень высокий'
+  goal: 'Похудение' | 'Набор массы' | 'Поддержание формы' | 'Улучшение здоровья'
   workouts_per_week: number
   sleep_hours: number
   stress_level: number
   water_liters: number
-  fastfood_frequency: 'never' | 'rarely' | 'sometimes' | 'often' | 'daily'
+  fastfood_frequency: 'Никогда' | 'Редко' | 'Иногда' | 'Часто' | 'Очень часто'
   smokes: boolean
 }
 
 export interface UserInfo {
   name: string
   age: number
-  activity_level: string
   goal: string
 }
 
-export interface Gauge {
-  value: number
-  label: string
-  color: string
-}
-
 export interface Gauges {
-  health_index: Gauge
-  activity: Gauge
-  recovery: Gauge
-  balance: Gauge
+  health_index: number
+  activity_score: number
+  recovery_quality: number
+  lifestyle_balance: number
+  readiness: number
+  confidence: number
+  cardio_risk: number
+  consistency: number
+  energy_index: number
+  metabolic_load: number
 }
 
 export interface Scores {
@@ -37,52 +36,87 @@ export interface Scores {
   stress: number
   hydration: number
   nutrition: number
-  habits: number
+  habit_score: number
+  smoking: number
+  age_modifier: number
+  movement_neat: number
+  recovery_debt: number
+  nutrition_stability: number
 }
 
 export interface RadarItem {
-  dimension: string
+  key: string
+  label: string
   value: number
 }
 
-export interface DimensionItem {
-  dimension: string
-  score: number
-  status: 'good' | 'moderate' | 'poor'
+export interface TargetItem {
+  key: string
   label: string
+  current: number
+  next_tier: number
+  suggested: string
+}
+
+export interface DimensionItem {
+  key: string
+  label: string
+  value: number
+}
+
+export interface PercentileItem {
+  key: string
+  label: string
+  value: number
+}
+
+export interface RiskItem {
+  key: string
+  label: string
+  value: number
+}
+
+export interface GoodVsNeedsWork {
+  good: number
+  needs_work: number
 }
 
 export interface Charts {
-  donut_good_percent: number
+  targets: TargetItem[]
   dimensions: DimensionItem[]
+  percentiles: PercentileItem[]
+  risk_composition: RiskItem[]
+  good_vs_needs_work: GoodVsNeedsWork
 }
 
 export interface Insight {
   persona_tag: string
-  summary: string
+  summary_text: string
   strengths: string[]
   improvement_areas: string[]
 }
 
 export interface Recommendation {
-  priority: number
-  title: string
+  key: string
+  label: string
   description: string
-  action_plan: string
 }
 
 export interface Recommendations {
   top_3: Recommendation[]
+  all: Recommendation[]
 }
 
-export interface Flag {
+export interface Alert {
   type: string
-  severity: 'warning' | 'critical'
+  severity: string
   message: string
 }
 
 export interface Flags {
-  alerts: Flag[]
+  alerts: Alert[] | null
+  risk_flags: string[] | null
+  data_quality: string[] | null
 }
 
 export interface InsightsResponse {

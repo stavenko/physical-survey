@@ -38,6 +38,29 @@ const stepFields: (keyof SurveyFormData)[] = [
   'smokes',
 ]
 
+interface Section {
+  title: string
+  steps: number[]
+}
+
+const sections: Section[] = [
+  { title: 'О вас', steps: [1, 2] },
+  { title: 'Активность и цели', steps: [3, 4, 5] },
+  { title: 'Восстановление', steps: [6, 7] },
+  { title: 'Питание и привычки', steps: [8, 9, 10] },
+]
+
+function getSectionForStep(step: number): { section: Section; sectionIndex: number; stepInSection: number } {
+  for (let i = 0; i < sections.length; i++) {
+    const section = sections[i]
+    const stepIndex = section.steps.indexOf(step)
+    if (stepIndex !== -1) {
+      return { section, sectionIndex: i, stepInSection: stepIndex + 1 }
+    }
+  }
+  return { section: sections[0], sectionIndex: 0, stepInSection: 1 }
+}
+
 function loadFromStorage(): Partial<SurveyFormData> {
   const stored = localStorage.getItem(STORAGE_KEY)
   if (!stored) return defaultValues
@@ -325,9 +348,18 @@ export function SurveyForm() {
     }
   }
 
+  const { section, sectionIndex } = getSectionForStep(step)
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full">
-      <ProgressBar currentStep={step} totalSteps={TOTAL_STEPS} className="mb-8" />
+      <ProgressBar
+        currentStep={step}
+        totalSteps={TOTAL_STEPS}
+        sectionTitle={section.title}
+        sectionIndex={sectionIndex}
+        totalSections={sections.length}
+        className="mb-8"
+      />
 
       {renderStep()}
 

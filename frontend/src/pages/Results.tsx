@@ -134,7 +134,7 @@ export function Results() {
           )}
 
           {/* Risk & Percentiles */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <div className="grid min-[950px]:grid-cols-2 gap-6 mb-8">
             <RiskCompositionChart data={insights.charts.risk_composition} />
             <PercentilesChart data={insights.charts.percentiles} />
           </div>

@@ -1,25 +1,25 @@
 import { z } from 'zod'
 
 export const activityLevels = [
-  { value: 'sedentary', label: 'Низкий', description: 'Сидячий образ жизни, минимум движения' },
-  { value: 'light', label: 'Лёгкий', description: 'Лёгкая активность 1-2 раза в неделю' },
-  { value: 'moderate', label: 'Средний', description: 'Умеренные тренировки 3-4 раза в неделю' },
-  { value: 'active', label: 'Высокий', description: 'Интенсивные тренировки 5+ раз в неделю' },
+  { value: 'Низкий', label: 'Низкий', description: 'Сидячий образ жизни, минимум движения' },
+  { value: 'Средний', label: 'Средний', description: 'Умеренные тренировки 3-4 раза в неделю' },
+  { value: 'Высокий', label: 'Высокий', description: 'Интенсивные тренировки 5+ раз в неделю' },
+  { value: 'Очень высокий', label: 'Очень высокий', description: 'Профессиональные тренировки каждый день' },
 ] as const
 
 export const goals = [
-  { value: 'lose_weight', label: 'Похудеть', description: 'Снизить вес и уменьшить жировую массу' },
-  { value: 'gain_muscle', label: 'Набрать мышцы', description: 'Увеличить мышечную массу' },
-  { value: 'maintain', label: 'Поддержать форму', description: 'Сохранить текущий вес и форму' },
-  { value: 'improve_health', label: 'Улучшить здоровье', description: 'Повысить общее самочувствие' },
+  { value: 'Похудение', label: 'Похудеть', description: 'Снизить вес и уменьшить жировую массу' },
+  { value: 'Набор массы', label: 'Набрать мышцы', description: 'Увеличить мышечную массу' },
+  { value: 'Поддержание формы', label: 'Поддержать форму', description: 'Сохранить текущий вес и форму' },
+  { value: 'Улучшение здоровья', label: 'Улучшить здоровье', description: 'Повысить общее самочувствие' },
 ] as const
 
 export const fastfoodFrequencies = [
-  { value: 'never', label: 'Никогда', description: 'Не ем фастфуд' },
-  { value: 'rarely', label: 'Редко', description: '1-2 раза в месяц' },
-  { value: 'sometimes', label: 'Иногда', description: '1-2 раза в неделю' },
-  { value: 'often', label: 'Часто', description: '3-4 раза в неделю' },
-  { value: 'daily', label: 'Каждый день', description: 'Почти каждый день' },
+  { value: 'Никогда', label: 'Никогда', description: 'Не ем фастфуд' },
+  { value: 'Редко', label: 'Редко', description: '1-2 раза в месяц' },
+  { value: 'Иногда', label: 'Иногда', description: '1-2 раза в неделю' },
+  { value: 'Часто', label: 'Часто', description: '3-4 раза в неделю' },
+  { value: 'Очень часто', label: 'Очень часто', description: 'Почти каждый день' },
 ] as const
 
 export const surveySchema = z.object({
@@ -27,10 +27,10 @@ export const surveySchema = z.object({
   age: z.number({ message: 'Укажите возраст' })
     .min(18, 'Минимальный возраст — 18 лет')
     .max(80, 'Максимальный возраст — 80 лет'),
-  activity_level: z.enum(['sedentary', 'light', 'moderate', 'active'], {
+  activity_level: z.enum(['Низкий', 'Средний', 'Высокий', 'Очень высокий'], {
     message: 'Выберите уровень активности',
   }),
-  goal: z.enum(['lose_weight', 'gain_muscle', 'maintain', 'improve_health'], {
+  goal: z.enum(['Похудение', 'Набор массы', 'Поддержание формы', 'Улучшение здоровья'], {
     message: 'Выберите цель',
   }),
   workouts_per_week: z.number({ message: 'Укажите количество тренировок' })
@@ -45,7 +45,7 @@ export const surveySchema = z.object({
   water_liters: z.number({ message: 'Укажите количество воды' })
     .min(0, 'Минимум — 0')
     .max(5, 'Максимум — 5 литров'),
-  fastfood_frequency: z.enum(['never', 'rarely', 'sometimes', 'often', 'daily'], {
+  fastfood_frequency: z.enum(['Никогда', 'Редко', 'Иногда', 'Часто', 'Очень часто'], {
     message: 'Выберите частоту',
   }),
   smokes: z.boolean({ message: 'Ответьте на вопрос' }),

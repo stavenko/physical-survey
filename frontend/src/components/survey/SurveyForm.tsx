@@ -108,7 +108,7 @@ export function SurveyForm() {
       const result = await submitSurvey(data)
       localStorage.removeItem(STORAGE_KEY)
       localStorage.removeItem(STEP_KEY)
-      navigate(`/results/${result.id}`)
+      navigate(`/results/${result.survey.id}`)
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Ошибка отправки')
       setIsSubmitting(false)

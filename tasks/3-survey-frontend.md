@@ -408,17 +408,17 @@ const getExpiryTime = () => {
 
 ## Implementation Script
 
-> **Status:** `[ ] Not approved`
+> **Status:** `[x] Approved` — Phases 1-3 complete
 
 ---
 
-### Phase 1: Bootstrap
+### Phase 1: Bootstrap ✅
 
 **Goal:** Project setup, design system, routing, Docker — deployable skeleton
 
-- [ ] Create `frontend/` directory
-- [ ] Initialize Vite + React + TypeScript
-- [ ] Install dependencies:
+- [x] Create `frontend/` directory
+- [x] Initialize Vite + React + TypeScript
+- [x] Install dependencies:
   - tailwindcss
   - @tanstack/react-query
   - react-router-dom
@@ -428,8 +428,8 @@ const getExpiryTime = () => {
   - lucide-react
   - clsx / tailwind-merge
   - @fontsource/ibm-plex-sans
-- [ ] Configure Tailwind with pht.space design tokens
-- [ ] Set up project structure:
+- [x] Configure Tailwind with pht.space design tokens
+- [x] Set up project structure:
 
 ```
 frontend/
@@ -460,56 +460,56 @@ frontend/
 └── package.json
 ```
 
-- [ ] Create routing (react-router-dom)
-- [ ] Create base UI components: Button, Card, Container
-- [ ] Create Dockerfile (multi-stage build)
-- [ ] Create nginx.conf (SPA routing + /api/* proxy)
-- [ ] Verify: `npm run build && docker build`
+- [x] Create routing (react-router-dom)
+- [x] Create base UI components: Button, Card, Container
+- [x] Create Dockerfile (multi-stage build)
+- [x] Create nginx.conf (SPA routing + /api/* proxy)
+- [x] Verify: `npm run build && docker build`
 
-**Verification:** App runs, routes work, Docker builds successfully
+**Verification:** ✅ App runs, routes work, Docker builds successfully
 
 ---
 
-### Phase 2: Landing
+### Phase 2: Landing ✅
 
 **Goal:** 5-screen sales landing with timer and CTAs
 
-- [ ] Create Header component (logo, nav)
-- [ ] Create Footer component
-- [ ] Create CountdownTimer component (12h, localStorage)
-- [ ] Screen 1: Hero section
+- [x] Create Header component (logo, nav)
+- [x] Create Footer component
+- [x] Create CountdownTimer component (12h, localStorage)
+- [x] Screen 1: Hero section
   - Timer bar
   - Main headline + subtitle
   - Step indicator (① → ② → ③)
   - CTA button
   - Bonus badge
-- [ ] Screen 2: Social Proof
+- [x] Screen 2: Social Proof
   - Testimonial cards (3 reviews)
   - CTA button
-- [ ] Screen 3: Expertise
+- [x] Screen 3: Expertise
   - 5 trust points with icons
   - CTA button
-- [ ] Screen 4: Comfort
-  - 5 benefit cards
+- [x] Screen 4: Comfort
+  - 6 benefit cards (added "Результат навсегда")
   - CTA button
-- [ ] Screen 5: Urgency
+- [x] Screen 5: Urgency
   - Large countdown timer
   - Emotional copy
   - Final CTA button
-- [ ] Add scroll animations (Framer Motion)
-- [ ] Responsive design (mobile-first)
+- [x] Add scroll animations (Framer Motion)
+- [x] Responsive design (mobile-first)
 
-**Verification:** All 5 screens render, timer counts down, CTAs navigate to /survey
+**Verification:** ✅ All 5 screens render, timer counts down, CTAs navigate to /survey
 
 ---
 
-### Phase 3: Survey
+### Phase 3: Survey ✅
 
 **Goal:** 10-step wizard with validation and localStorage persistence
 
-- [ ] Create Zod schema for all 10 fields
-- [ ] Create SurveyForm container with React Hook Form
-- [ ] Create step components:
+- [x] Create Zod schema for all 10 fields
+- [x] Create SurveyForm container with React Hook Form
+- [x] Create step components (all in SurveyForm.tsx):
   - NameStep (text input)
   - AgeStep (number input)
   - ActivityLevelStep (radio group)
@@ -520,16 +520,17 @@ frontend/
   - WaterStep (number input)
   - FastfoodStep (radio group)
   - SmokesStep (yes/no buttons)
-- [ ] Create ProgressBar component
-- [ ] Create QuestionCard wrapper
-- [ ] Add step transitions (Framer Motion)
-- [ ] Implement localStorage persistence
-- [ ] Implement back/next navigation
-- [ ] Implement per-step validation
-- [ ] Create API client (POST /api/v1/surveys)
-- [ ] Submit → redirect to /results/:id
+- [x] Create ProgressBar component
+- [x] Create QuestionCard wrapper
+- [x] Add step transitions (Framer Motion)
+- [x] Implement localStorage persistence (data + step)
+- [x] Implement back/next navigation
+- [x] Implement per-step validation (errors show after clicking Next)
+- [x] Create API client (POST /api/v1/surveys)
+- [x] Submit → redirect to /results/:id
+- [x] Runtime config (/config.json) for API URL
 
-**Verification:** Complete survey flow, data persists on refresh, submits to API
+**Verification:** ✅ Complete survey flow, data persists on refresh, submits to API
 
 ---
 

@@ -100,7 +100,7 @@ export interface InsightsResponse {
   version: string
 }
 
-export interface SurveyResponse {
+export interface Survey {
   id: string
   created_at: string
   name: string
@@ -113,5 +113,9 @@ export interface SurveyResponse {
   water_liters: number
   fastfood_frequency: string
   smokes: boolean
+}
+
+export interface SurveyResponse {
+  survey: Survey
   insights: InsightsResponse
 }

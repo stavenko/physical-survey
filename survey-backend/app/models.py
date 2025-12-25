@@ -154,9 +154,9 @@ class Recommendations(BaseModel):
 
 
 class Flags(BaseModel):
-    risk_flags: list[str]
-    data_quality: list[str]
-    alerts: list[Alert]
+    risk_flags: list[str] | None = None
+    data_quality: list[str] | None = None
+    alerts: list[Alert] | None = None
 
 
 class UserInfo(BaseModel):
@@ -166,9 +166,9 @@ class UserInfo(BaseModel):
 
 
 class Debug(BaseModel):
-    sub_scores: dict[str, int]
-    weights: dict[str, int]
-    notes: list[str]
+    sub_scores: dict[str, int] | None = None
+    weights: dict[str, int] | None = None
+    notes: list[str] | None = None
 
 
 class AlgorithmResponse(BaseModel):

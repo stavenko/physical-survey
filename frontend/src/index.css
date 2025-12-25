@@ -1,0 +1,42 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import 'tailwindcss';
+
+@theme {
+  /* Font */
+  --font-sans: 'IBM Plex Sans', sans-serif;
+
+  /* Primary Colors */
+  --color-primary-50: #eff1fd;
+  --color-primary-100: #e0e8f6;
+  --color-primary-200: #d6dcff;
+  --color-primary-300: #b6c8f9;
+  --color-primary-400: #576ced;
+  --color-primary-500: #2b50ed;
+  --color-primary-600: #3736d7;
+
+  /* Gray */
+  --color-gray-50: #f3f3f4;
+  --color-gray-100: #e5e5e6;
+  --color-gray-200: #d1d1d3;
+  --color-gray-300: #bdbfc4;
+  --color-gray-400: #8e9099;
+  --color-gray-500: #5a5f6d;
+  --color-gray-600: #474b56;
+  --color-gray-700: #30333d;
+  --color-gray-800: #292b33;
+  --color-gray-900: #22252c;
+
+  /* Status Colors */
+  --color-success: #12c97a;
+  --color-warning: #ef963c;
+  --color-error: #fa624b;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-700 antialiased;
+  }
+}
